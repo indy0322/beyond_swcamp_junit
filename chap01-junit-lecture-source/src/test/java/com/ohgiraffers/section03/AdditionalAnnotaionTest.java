@@ -17,12 +17,12 @@ public class AdditionalAnnotaionTest {
     @Timeout(value = 1000, unit = TimeUnit.MILLISECONDS) // 타임아웃 체크 시
     public void testTimeout() throws InterruptedException {
 //        Thread.sleep(900); //0.9초 시간지연 발생
-        Thread.sleep(1001);
+        Thread.sleep(1001); //에러가 나옴. -> 타임아웃 1000을 넘어서
     }
 
     /* 설명. 테스트 클래스에 @TestMethodOrder 어노테이션을 추가해서 낮은 숫자가 먼저 동작하게 테스트 코드 작성 */
     @Test
-    @Order(1)
+    @Order(1) //메소드의 실행 순서를 정하는 어노테이션
     public void testFirst(){}
 
     @Test

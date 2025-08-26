@@ -25,7 +25,7 @@ public class AssertJTest {
         String actual = new String(expected);
 
         //then
-        Assertions.assertThat(actual)
+        Assertions.assertThat(actual)//체이닝(메서드 연속 호출) 으로 다양한 검증을 하기 위해 사용.
                 .isNotEmpty() //문자열이 비어있지 않은지
                 .isNotBlank() //문자열이 공백이 아닌 문자열이 포함되어 있는지
                 .contains("hello")

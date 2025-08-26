@@ -86,14 +86,14 @@ public class JupiterAssertionsTest {
         String expectedMessage = "0으로 나눌 수 없습니다!";
 
         NumberValidator validator = new NumberValidator();
-        Exception exception = Assertions.assertThrows(
-                Exception.class,
-                () -> validator.checkDividableNumbers(firstNum,secondNum)
+        Exception exception = Assertions.assertThrows( //예상한 예외가 발생하는지 검증하는 메서드
+                Exception.class, // 모든 예외를 예상하기 위해 Exception.class를 사용
+                () -> validator.checkDividableNumbers(firstNum,secondNum) //예외가 발생하면 초록불이 켜짐
         );
 
         Assertions.assertAll(
                 () -> Assertions.assertInstanceOf(IllegalArgumentException.class, exception,
-                        () -> "예외 타입이 일치하지 않음"),
+                        () -> "예외 타입이 일치하지 않음"), //두 개(IllegalArgumentException.class, exception)의 타입이 다를 경우 "예외 타입이 일치하지 않음"이 출력됨.
                 () -> Assertions.assertEquals(expectedMessage, exception.getMessage(),
                         () -> "예외 메시지가 일치하지 않음")
         );
